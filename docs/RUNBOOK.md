@@ -1,4 +1,4 @@
-# Runbook: APIM Classic-tiers advisory (MZK9-GH0)
+# Runbook: APIM Classic-tiers advisory (MZK9-GH0, CVE-2026-139934)
 
 One pass per organisation. Split the work: the **platform/security team** leads phases 1 and 3, the **application/AI team** owns the backend keys (Foundry, third-party LLM APIs) in phases 2 and 4, and one person owns the Microsoft support case and communications.
 
@@ -20,6 +20,8 @@ One pass per organisation. Split the work: the **platform/security team** leads 
 ## Phase 2: Rotate (day 1-5)
 Work down the **Credentials** tab: Critical → High → Medium. For every credential, Microsoft's order applies: create
 the replacement at the issuer, update APIM, test, then revoke the old one. Updating APIM alone doesn't revoke anything.
+Credentials already rotated after the 21 or 24 Nov Service Health notifications don't need rotating again
+([MSRC](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934)).
 
 | What | Where to rotate | Then |
 |---|---|---|

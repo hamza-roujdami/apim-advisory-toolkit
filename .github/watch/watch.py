@@ -3,7 +3,7 @@
 Checks:
   - the pages the README relies on (sources.json "pages"): text between start/end markers, compared with state.json
   - new news articles about Azure API Management security (Google News RSS)
-  - new MSRC CVEs whose title mentions API Management
+  - new or revised MSRC CVEs whose title mentions API Management
 
 Writes report.md (source or CVE changes: may need a repo update) and news.md (new articles), and updates state.json.
 Exits 0 always; sets changed=true / news=true in $GITHUB_OUTPUT.
@@ -127,14 +127,34 @@ def check_msrc(cfg: dict, state: dict) -> list[str]:
     except Exception as e:
         return [f"### Couldn't read the MSRC Security Update Guide\n\n`{type(e).__name__}: {e}`\n"]
     known = set(state.setdefault("msrc_cves", []))
+    revisions = state.setdefault("msrc_revisions", {})
     first_run = not known
-    new = [c for c in cves if c.get("cveNumber") not in known]
+    new, revised = [], []
+    for c in cves:
+        num, rev = c.get("cveNumber"), c.get("latestRevisionDate") or ""
+        if not num:
+            continue
+        if num not in known:
+            new.append(c)
+        elif revisions.get(num) not in (None, rev):
+            revised.append(c)
+        revisions[num] = rev
     state["msrc_cves"] = sorted(known | {c["cveNumber"] for c in cves if c.get("cveNumber")})
-    if first_run or not new:
+    if first_run:
         return []
-    lines = [f"- [{c['cveNumber']}](https://msrc.microsoft.com/update-guide/vulnerability/{c['cveNumber']}): "
-             f"{c.get('cveTitle', '')} ({(c.get('releaseDate') or '')[:10]})" for c in new]
-    return ["### New MSRC CVEs mentioning API Management\n\n" + "\n".join(lines) + "\n"]
+
+    def line(c: dict, field: str) -> str:
+        return (f"- [{c['cveNumber']}](https://msrc.microsoft.com/update-guide/vulnerability/{c['cveNumber']}): "
+                f"{c.get('cveTitle', '')} ({(c.get(field) or '')[:10]})")
+
+    out = []
+    if new:
+        out.append("### New MSRC CVEs mentioning API Management\n\n"
+                   + "\n".join(line(c, "releaseDate") for c in new) + "\n")
+    if revised:
+        out.append("### Updated MSRC CVEs mentioning API Management\n\nOpen the CVE and check its revision "
+                   "history and FAQ.\n\n" + "\n".join(line(c, "latestRevisionDate") for c in revised) + "\n")
+    return out
 
 
 def _now() -> str:

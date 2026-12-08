@@ -1,7 +1,7 @@
 # APIM advisory toolkit (`apimtk`)
 
 A command-line tool for customers affected by the **Azure API Management (APIM) Classic tiers security advisory of
-November 2026** (Service Health tracking ID **MZK9-GH0**).
+November 2026** (Service Health tracking ID **MZK9-GH0**, [CVE-2026-139934][msrc]).
 
 Run it against your own Azure environment. In a few minutes it:
 - finds your APIM instances and tells you which ones are affected
@@ -103,6 +103,13 @@ Every point comes from the [sources](#sources) at the end.
 - The fix "does not automatically invalidate credentials that may have been accessed before the fix was deployed".
   Microsoft asks affected customers to rotate potentially exposed credentials, investigate suspicious activity and
   review their logs. ([BleepingComputer][bc])
+- On **3 Dec 2026** Microsoft published [CVE-2026-139934][msrc] for the issue: critical, CVSS 9.8, marked
+  **exploited**. Its FAQ asks Classic Developer, Basic, Standard and Premium customers to follow MZK9-GH0, rotate
+  the credentials and secrets stored in APIM **and the Key Vault secrets APIM references**, and investigate
+  unexpected activity on the systems those credentials reach. Credentials already rotated after the 21 or 24 Nov
+  Service Health notifications don't need rotating again. ([MSRC][msrc])
+- On **4 Dec 2026** CISA added the CVE to its Known Exploited Vulnerabilities catalog, with a 7 Dec deadline for
+  US federal agencies. ([CISA KEV][kev])
 - Norway's National Security Authority (NSM) advises everyone using APIM to **assume their secrets and named
   values are exposed and rotate all of them**. ([NSM][nsm])
 
@@ -208,6 +215,8 @@ You don't need either of these to use the tool.
 ## Sources
 
 About the advisory:
+- [MSRC, CVE-2026-139934, 3 Dec 2026][msrc]: Microsoft's CVE entry and FAQ.
+- [CISA Known Exploited Vulnerabilities catalog][kev]: added 4 Dec 2026 (search for CVE-2026-139934).
 - [BleepingComputer, 23 Nov 2026][bc]: quotes the Service Health advisory MZK9-GH0 and Microsoft's statements on
   affected tiers and the fix.
 - [The Hacker News, 24 Nov 2026][thn]: quotes the advisory.
@@ -227,6 +236,8 @@ Microsoft documentation:
 - [API Management v2 tiers overview][v2]
 - [Application Insights connection strings][ai-keys]
 
+[msrc]: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934
+[kev]: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
 [bc]: https://www.bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials/
 [thn]: https://thehackernews.com/2026/11/microsoft-fixes-azure-api-management.html
 [nsm]: https://nsm.no/aktuelt/nsm-deler-tiltak-mot-sarbarhet-i-azure-api-management
@@ -252,5 +263,5 @@ docs/        runbook and architecture diagrams
 tests/       offline tests against a fake tenant: pip install -e ".[dev]" && pytest
 ```
 
-A daily workflow (`.github/workflows/watch-sources.yml`) opens an issue when a source page changes, a new MSRC CVE
-mentions API Management, or new articles appear, so the README stays current.
+A daily workflow (`.github/workflows/watch-sources.yml`) opens an issue when a source page changes, an MSRC CVE about
+API Management is published or revised, or new articles appear, so the README stays current.

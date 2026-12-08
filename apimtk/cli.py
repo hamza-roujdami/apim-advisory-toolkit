@@ -120,7 +120,7 @@ def main(argv=None):
     def common_report(x):
         x.add_argument("--customer", default="customer")
         x.add_argument("--tracking-id", default=DEFAULT_TRACKING)
-        x.add_argument("--cve", default="", help="reference shown in the report title, e.g. CVE-2026-35425")
+        x.add_argument("--cve", default="", help="reference shown in the report title, e.g. CVE-2026-139934")
 
     x = sp.add_parser("assess", help="01 find APIM instances, affected tier, advisory membership")
     x.add_argument("--subscription", action="append", help="limit to subscription id (repeatable)")

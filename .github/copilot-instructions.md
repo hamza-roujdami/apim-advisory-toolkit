@@ -40,7 +40,7 @@ apimtk --out out/demo demo --customer Contoso
 
 ## Handling "Source watch" issues
 `.github/workflows/watch-sources.yml` opens a "review needed" issue when a watched source page changes or a new MSRC
-CVE mentions API Management. When assigned one:
+CVE mentions API Management (or one is revised). When assigned one:
 1. Read the diff in the issue and open the source link.
 2. Decide what's affected: README "The advisory in brief" or "What it checks", `docs/RUNBOOK.md`, the NSM runtime
    thresholds in `apimtk/inventory.py` (`RUNTIME_THRESHOLDS`), or the credential coverage.
