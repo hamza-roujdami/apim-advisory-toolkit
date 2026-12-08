@@ -78,6 +78,10 @@ Where to aim once the rotation is done, based on Microsoft's guidance for
 
 ![Secure APIM reference architecture](docs/secure-apim-reference-architecture.png)
 
+Editable version for Microsoft Visio: [docs/secure-apim-reference-architecture.vsdx](docs/secure-apim-reference-architecture.vsdx)
+(native shapes and connectors that stay attached when you move boxes). If you change it, re-export the PNG from
+Visio so the two stay in sync.
+
 | Layer | Key controls |
 |---|---|
 | 1 Consumers | Managed identity, Entra token **and** subscription key, keys in Key Vault, one subscription per app; developer portal Entra-only, no sign-up |
